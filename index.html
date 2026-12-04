@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CampusSetu – Live, Study, Earn</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌉</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Mukta:wght@400;600&display=swap">
+<style>
+:root{--bg:#fffaf3;--card:#fff;--fg:#2b2540;--muted:#6a6580;--line:#f1e5d8;--brand:#d9452b;--teal:#0b7f74;--sun:#ffc94d;--pink:#ff8fb1;--mint:#d3f5e8;--sky:#d6ebff;--lilac:#e9e0ff;--peach:#ffe6d6;--glow:rgba(255,143,120,.28);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Mukta,system-ui,sans-serif;overflow-x:hidden;min-height:100%}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:420px;height:420px;background:var(--peach);top:-100px;left:-80px}
+.blobs i:nth-child(2){width:380px;height:380px;background:var(--sky);top:30%;right:-100px;animation-delay:-6s}
+.blobs i:nth-child(3){width:360px;height:360px;background:var(--mint);bottom:-90px;left:25%;animation-delay:-11s}
+.blobs i:nth-child(4){width:260px;height:260px;background:var(--lilac);top:55%;left:-60px;animation-delay:-3s}
+@keyframes drift{to{transform:translate(60px,-50px) scale(1.15)}}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,9vw,5.2rem);font-weight:800;letter-spacing:-.03em}h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:6px}h3{font-size:1.2rem}
+.grad{background:linear-gradient(90deg,#ff7a59,#ff8fb1,#7c5cff,#19b5a5);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#word{animation:pop .5s}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(255,250,243,.82);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:10px}
+nav b{font:800 1.4rem "Bricolage Grotesque",sans-serif;margin-right:auto}
+a{color:var(--teal);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+nav a.cur{color:var(--brand)}
+section{padding-block:36px}.sub{color:var(--muted);margin:0 0 18px}
+.btn,button{font:600 1rem Mukta,sans-serif;border:1.5px solid var(--brand);border-radius:99px;padding:8px 18px;cursor:pointer;background:#fff;color:var(--brand);transition:transform .15s,box-shadow .15s;display:inline-block;text-decoration:none}
+.btn:hover,button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 20px var(--glow);text-decoration:none}
+.primary,[aria-pressed="true"]{background:var(--brand);color:#fff}
+.wa{background:#1b8f4c;border-color:#1b8f4c;color:#fff}
+.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{padding-top:44px}.hero p.lead{max-width:52ch;color:var(--muted);font-size:1.15rem}
+.tag{font-size:.78rem;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.bridge{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px;border-bottom:6px solid var(--fg);align-items:end}
+.arch{border:3px solid var(--line);border-bottom:0;border-radius:999px 999px 0 0/100% 100% 0 0;padding:44px 6px 16px;text-align:center;background:#fff;color:var(--fg);transition:all .4s}
+.arch strong{display:block;font:800 clamp(1.1rem,4vw,1.9rem) "Bricolage Grotesque",sans-serif}.arch span{font-size:.85rem;color:var(--muted)}
+.arch.on{border-color:var(--brand);background:linear-gradient(180deg,var(--peach),#fff);box-shadow:0 -10px 40px var(--glow);padding-top:70px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:26px}
+.stats div{border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:.9rem}.stats b{display:block;font:800 1.8rem "Bricolage Grotesque",sans-serif;color:var(--fg)}
+.mq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);background:rgba(255,255,255,.6);padding:8px 0}
+.mq div{display:inline-block;animation:mq 28s linear infinite;font-weight:600;color:var(--muted)}.mq span{margin-inline:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+input,select,textarea{font:1rem Mukta,sans-serif;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--fg);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:0;box-shadow:0 0 0 4px var(--glow)}
+#search{flex:1 1 200px;width:auto;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover,.card.sel{transform:translateY(-6px) rotate(-.6deg);border-color:var(--pink);box-shadow:0 16px 32px var(--glow)}
+.card:nth-child(4n+1) .ic{background:var(--peach)}.card:nth-child(4n+2) .ic{background:var(--sky)}.card:nth-child(4n+3) .ic{background:var(--mint)}.card:nth-child(4n) .ic{background:var(--lilac)}
+.ic{font-size:1.8rem;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;transition:transform .3s}.card:hover .ic{transform:rotate(12deg) scale(1.12)}
+.card p{margin:0;color:var(--muted);flex:1}.fee{font-weight:600}
+.cnt{position:absolute;top:14px;right:14px;font-size:.78rem;background:var(--brand);color:#fff;border-radius:99px;padding:0 9px}
+.box{margin-top:18px;border:1.5px solid var(--line);border-radius:20px;padding:18px;background:rgba(255,255,255,.92)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-block:12px}
+.row div{min-width:0}.row small{display:block;color:var(--muted)}
+.empty{text-align:center;padding:14px 6px;color:var(--muted)}.empty .big{font-size:2.4rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.ext{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.pill{font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:0 9px;color:var(--muted);background:#fff}
+.pill.o{background:var(--sky);border-color:var(--sky);color:#16507d}
+form{display:grid;gap:12px;max-width:560px}label{display:grid;gap:4px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px;transition:transform .2s}.steps li:hover{transform:rotate(-1.5deg) translateY(-4px)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff8fb1,#ffc94d);color:var(--fg);font-weight:800;margin-bottom:8px}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+dialog{border:0;border-radius:22px;padding:22px;max-width:440px;width:92vw;background:#fff;color:var(--fg);box-shadow:0 30px 80px rgba(80,40,40,.25);animation:pop .3s}
+dialog::backdrop{background:rgba(120,90,90,.3);backdrop-filter:blur(3px)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--fg);color:#fff;padding:10px 18px;border-radius:99px;transition:transform .3s;z-index:9;max-width:90vw}#toast.show{transform:translate(-50%,0)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:pulse 2.5s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(27,143,76,.15)}}
+
+.logo{display:flex;align-items:center;gap:8px;margin-right:auto;text-decoration:none!important}
+.logo .wm{font:800 1.5rem "Bricolage Grotesque",sans-serif;color:var(--fg);letter-spacing:-.03em}
+.logo .wm em{font-style:normal;background:linear-gradient(90deg,#ff7a59,#ff5fa2,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .arc{stroke-dasharray:90;stroke-dashoffset:90;animation:draw 1.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.logo .d{animation:hop 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.logo .d2{animation-delay:.2s}.logo .d3{animation-delay:.4s}
+@keyframes hop{50%{transform:translateY(-6px) scale(1.25)}}
+.logo:hover svg{animation:wig .6s}@keyframes wig{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.hero h1,.logo .wm{cursor:default}
+.hero::before{content:"✨";position:absolute;right:8%;font-size:2.4rem;animation:bob 3s ease-in-out infinite}
+.hero{position:relative}
+.card{border-top:5px solid var(--c,#ffb199)}
+.card:nth-child(4n+1){--c:#ff9a7a}.card:nth-child(4n+2){--c:#6cb8ff}.card:nth-child(4n+3){--c:#3fd1a5}.card:nth-child(4n){--c:#a78bff}
+.stats div:nth-child(1){background:var(--peach)}.stats div:nth-child(2){background:var(--sky)}.stats div:nth-child(3){background:var(--mint)}.stats div:nth-child(4){background:var(--lilac)}
+.stats div{color:#4a4560;transition:transform .2s}.stats div:hover{transform:translateY(-4px) rotate(1deg)}
+.tag{background:var(--mint);border-radius:99px;padding:1px 10px;display:inline-block;align-self:flex-start}
+.pill.l{background:var(--mint);border-color:var(--mint);color:#0a5f56}
+.mq{background:linear-gradient(90deg,#ffe6d6,#ffd6ea,#e9e0ff,#d6ebff,#d3f5e8)}
+.sig{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}
+.sig b{background:linear-gradient(90deg,#ff7a59,#ff5fa2,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.view[hidden]{display:none}
+footer{border-top:1px solid var(--line);padding-block:26px 90px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header><div class="wrap"><nav><a href="#home" class="logo" aria-label="CampusSetu home"><svg viewBox="0 0 64 44" width="46" height="32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".5" stop-color="#ff5fa2"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><path class="arc" d="M4 38 C14 4 50 4 60 38" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round"/><path d="M2 40H62" stroke="#2b2540" stroke-width="3" stroke-linecap="round"/><circle class="d d1" cx="16" cy="22" r="4.2" fill="#ffc94d"/><circle class="d d2" cx="32" cy="13" r="4.2" fill="#19b5a5"/><circle class="d d3" cx="48" cy="22" r="4.2" fill="#ff5fa2"/></svg><span class="wm">Campus<em>Setu</em></span></a><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a><button id="payBtn" class="teal">₹ Pay</button><button id="userBtn" class="primary">Login</button></nav></div></header>
+<div class="wrap">
+
+<main id="home" class="view">
+<section class="hero"><p class="tag">Student platform · Gorakhpur</p>
+<h1>One bridge to <span class="grad" id="word">Live</span><br>study &amp; earn.</h1>
+<p class="lead">Rooms, tiffin, forms, notes, books, skills, internships and part-time work, all checked by our team. Hindi और English, दोनों में मदद।</p>
+<div class="chips" id="need"><span style="align-self:center;font-weight:600">I need…</span></div>
+<div class="bridge" id="bridge"><button class="arch on" data-a="Live"><strong>Live</strong><span>Stay · Tiffin</span></button><button class="arch" data-a="Study"><strong>Study</strong><span>Forms · Skills · Notes · Books</span></button><button class="arch" data-a="Earn"><strong>Earn</strong><span>Career · Gigs</span></button></div>
+<div class="stats"><div><b data-c="8">0</b>services</div><div><b id="sListings" data-c="0">0</b>real listings found</div><div><b id="sExt" data-c="0">0</b>links to visit</div><div><b id="sSaved" data-c="0">0</b>saved by you</div></div></section>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="services" class="reveal"><h2>Explore services</h2><p class="sub">Tap a card to see our listings and listings from partner sites.</p>
+<div class="tools" id="tools"><button aria-pressed="true">All</button><button aria-pressed="false">Live</button><button aria-pressed="false">Study</button><button aria-pressed="false">Earn</button><input id="search" type="search" placeholder="Search services and listings" aria-label="Search"></div>
+<div class="grid" id="grid"></div><div class="box" id="detail" aria-live="polite"></div></section>
+
+<section id="post" class="two reveal"><div><h2>Post a listing</h2><p class="sub">Room to rent, notes to sell, tutoring to offer? Send it to our team. We check it and add it to the site.</p>
+<form id="pform"><label>Service<select id="pservice"></select></label><label>Title<input id="ptitle" required maxlength="80" placeholder="Single room near college"></label><label>Price and details<input id="pprice" required maxlength="80" placeholder="₹3,000/month, 5 min from gate"></label><label>Your name and phone<input id="pwho" required maxlength="60"></label>
+<div class="btns"><button type="button" class="primary" data-k="m" data-f="pform">Send by email</button><button type="button" class="wa" data-k="w" data-f="pform">Send on WhatsApp</button></div></form></div>
+<div id="request"><h2>Send a request</h2><p class="sub">Tell us what you need. We reply on email or WhatsApp.</p>
+<form id="form"><label>Your name<input id="name" required></label><label>Service<select id="service"></select></label><label>What do you need?<textarea id="need2" rows="3" required></textarea></label>
+<div class="btns"><button type="button" class="primary" data-k="m" data-f="form">Send by email</button><button type="button" class="wa" data-k="w" data-f="form">Send on WhatsApp</button></div></form></div></section>
+
+<section id="how" class="reveal"><h2>How it works</h2><ol class="steps"><li><b>Pick a service</b><br>Browse listings or search.</li><li><b>Send a request</b><br>Email or WhatsApp, in one tap.</li><li><b>We connect you</b><br>Our team checks and introduces you.</li><li><b>Pay and use</b><br>Pay the small fee by UPI, then tell us how it went.</li></ol></section>
+</main>
+
+<main id="about" class="view" hidden><section><p class="tag">About us</p><h1 style="font-size:clamp(2.2rem,7vw,4rem)">A bridge for <span class="grad">students</span></h1>
+<p class="lead" style="max-width:60ch;color:var(--muted);font-size:1.1rem">CampusSetu is a student-built platform in Gorakhpur. Moving to a new city for college is hard: finding a safe room, a good tiffin, the right exam form, notes, a skill or a part-time job. We bring all of it to one place and check listings before they go live.</p></section>
+<section><div class="cards3"><div class="box"><h3>🎯 Our mission</h3><p class="sub">Make student life simple, affordable and safe, with small flat fees instead of heavy commissions.</p></div><div class="box"><h3>🤝 What we do</h3><p class="sub">Eight services under three themes: Live (Stay, Tiffin), Study (Forms, Skills, NotesAdda, BookBank) and Earn (Career, Campus Gigs).</p></div><div class="box"><h3>✅ How we keep it safe</h3><p class="sub">Every listing is checked by our team. Partner-site listings open on the partner’s own website, where their rules apply.</p></div></div>
+<div class="btns" style="margin-top:20px"><a class="btn primary" href="#contact">Contact us</a><a class="btn" href="#home">Explore services</a></div></section></main>
+
+<main id="contact" class="view" hidden><section><p class="tag">Contact</p><h1 style="font-size:clamp(2.2rem,7vw,4rem)">Talk to <span class="grad">us</span></h1><p class="sub" style="margin-top:10px">Any query, any time. We reply on WhatsApp or email.</p>
+<div class="cards3"><div class="box"><h3>💬 WhatsApp</h3><p class="sub">Fastest way to reach us.</p><a class="btn wa" href="https://wa.me/919415283335" target="_blank" rel="noopener noreferrer">Chat on 94152 83335</a></div><div class="box"><h3>✉ Email</h3><p class="sub">For longer queries and listings.</p><a class="btn primary" href="mailto:setucampus@gmail.com">setucampus@gmail.com</a></div><div class="box"><h3>📋 Join CampusSetu</h3><p class="sub">Fill the short sign-up form so we can reach you with new listings.</p><a class="btn teal" href="https://docs.google.com/forms/d/e/1FAIpQLSchIkgPC5I0x-nT2kmzh-3WGlRTmERNhYLbOu1L5PxjKjXoTg/viewform" target="_blank" rel="noopener noreferrer">Open sign-up form</a></div></div>
+<div class="box" style="max-width:560px"><h3>Send a quick message</h3><form id="cform"><label>Your name<input id="cn" required></label><label>Message<textarea id="cm" rows="3" required></textarea></label><div class="btns"><button type="button" class="primary" data-k="m" data-f="cform">Send by email</button><button type="button" class="wa" data-k="w" data-f="cform">Send on WhatsApp</button></div></form></div></section></main>
+
+<main id="profile" class="view" hidden><section><p class="tag">Student profile</p><h1 style="font-size:clamp(2.2rem,7vw,4rem)" id="pName">Profile</h1><div id="pBody"></div></section></main>
+
+<footer>© CampusSetu · A student startup project. Platform fees are small flat amounts shown on each service; listing prices are set by sellers. Partner links open other websites that we do not control. Queries: setucampus@gmail.com<div class="sig" style="margin-top:12px"><span>© 2026 CampusSetu. All rights reserved.</span><span>Created by <b>SIDDHANT SINGH KAUSHIK</b></span></div></footer></div>
+
+<dialog id="loginD"><h2>Student login</h2><p class="sub">Create your profile to save listings and track requests. After this, fill the short sign-up form from your profile.</p><form id="lform"><label>Full name<input id="ln" required maxlength="60" autocomplete="name"></label><label>Mobile number<input id="lp" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 digits" autocomplete="tel"></label><label>College<input id="lc" maxlength="80" placeholder="Optional"></label><label>Email<input id="le" type="email" placeholder="Optional" autocomplete="email"></label><div class="btns"><button class="primary">Continue</button><button type="button" data-close>Cancel</button></div></form></dialog>
+
+<dialog id="payD"><h2>Pay platform fee</h2><p class="sub">Pay by any UPI app. Send us the payment screenshot on WhatsApp to confirm.</p><form id="payF"><label>Service<select id="paySvc"></select></label><label>Amount (₹)<input id="payAmt" type="number" min="1" max="5000" required></label><label>Your name<input id="payName" required></label>
+<div class="btns"><a class="btn primary" id="upiLink" href="#">Pay with UPI app</a><button type="button" id="copyUpi">Copy UPI ID</button><button type="button" class="wa" id="paidWa">I’ve paid</button></div><small style="color:var(--muted)">UPI ID: <b id="upiShow"></b>. On a computer, copy the ID and pay from your phone.</small><button type="button" data-close>Close</button></form></dialog>
+
+<a class="btn wa fab" href="https://wa.me/919415283335" target="_blank" rel="noopener noreferrer">💬 WhatsApp us</a><div id="toast" role="status"></div>
+<script id="d" type="application/json">{"listings":[]}</script>
+<script>
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSchIkgPC5I0x-nT2kmzh-3WGlRTmERNhYLbOu1L5PxjKjXoTg/viewform",MAIL="setucampus@gmail.com",WA="919415283335",UPI="9415283335@yespop";
+/* name, area, icon, description, fee label, fee number, need label */
+const S=[["Stay","Live","🏠","Rooms, PGs and roommates, checked before listing.","₹49 per listing",49,"A room"],["Tiffin","Live","🍱","Home-cooked meals from nearby kitchens.","₹29 per month",29,"Cheap food"],["Forms","Study","📝","Exam and scholarship form help, plus deadline reminders.","₹29 per form",29,"Exam form"],["Skills","Study","💡","Students teach each other in small groups.","₹59 per month",59,"A skill"],["NotesAdda","Study","📚","Buy and sell students’ own handwritten notes.","₹5 per sale",5,"Notes"],["BookBank","Study","📖","Second-hand books and calculators.","₹19 per sale",19,"Books"],["Career","Earn","💼","Internship listings and resume reviews.","₹59 per review",59,"An internship"],["Campus Gigs","Earn","⚡","Part-time work such as tutoring and design.","₹29 per gig",29,"Pocket money"]];
+/* partner sites: opened with a redirect link */
+const X={Stay:[
+["Prasidh Vidya Hostel, Rapti Nagar","Boys PG · fully furnished · twin sharing","https://www.hexahome.in/prasidh-vidya-hostel-pg-in-rapti-nagar-gorakhpur-id-MVSNZ6/",1],
+["KPS Hostel, Divya Nagar Colony","Fully furnished · private, twin and triple rooms","https://www.hexahome.in/kps-hostel-pg-in-divya-nagar-colony-gorakhpur-id-C7UY9B/",1],
+["Ajay Ji’s PG/Hostel, Bilandpur","Boys PG · twin and triple sharing","https://www.hexahome.in/ajay-jis-pghostel-in-bilandpur-gorakhpur-id-PJSALX/",1],
+["Jaiswal Boys Hostel, Rajendra Nagar","Fully furnished · twin and triple sharing","https://www.hexahome.in/jaiswal-hostel-pg-in-rajendra-nagar-gorakhpur-id-8216DK/",1],
+["Toppers Boys Hostel, Bade Kajipur","Twin and triple sharing · Wi-Fi","https://www.hexahome.in/toppers-hostel-pg-in-bade-kajipur-gorakhpur-id-RPE6GX/",1],
+["Shree PG &amp; Hostel, Betiahata (girls)","Private and twin rooms · fully furnished","https://www.hexahome.in/shree-pg-and-hostel-in-bade-kajipur-gorakhpur-id-9X6B4N/",1],
+["Gita Niketan Hostel, Bilandpur (girls)","Fully furnished · free Wi-Fi","https://www.hexahome.in/gita-niketan-hostel-pg-in-bilandpur-gorakhpur-id-M584B9/",1],
+["Shaivi Girls Hostel, Rajendra Nagar","Fully furnished · attached bathrooms","https://www.hexahome.in/shaivi-hostel-pg-in-rajendra-nagar-gorakhpur-id-MQYSA1/",1],
+["Student rooms and PGs on IndiaMART","Includes a Gorakhpur student room listed at ₹5,500","https://m.indiamart.com/city/gorakhpur/accommodation-services.html",1],
+["DDU Gorakhpur University: Sant Kabir Hostel","University hostel for PG students","https://ddugu.ac.in/newweb/sant-kabir-hostel.php",1],
+["NoBroker","Rooms and flats without brokers","https://www.nobroker.in"],["Housing.com","Flats, PGs and rooms","https://housing.com"]],
+Tiffin:[["Gorakhpur Dinner Point, Fatima Bypass Road","Order on Swiggy","https://www.swiggy.com/city/gorakhpur/gorakhpur-dinner-point-fatima-bypass-road-golghar-rest712305",1],["Swiggy","Order meals nearby","https://www.swiggy.com"],["Zomato","Order meals nearby","https://www.zomato.com"]],
+Forms:[["National Scholarship Portal","Official government scholarships","https://scholarships.gov.in"],["DDU Gorakhpur University","Official university notices and forms","https://ddugu.ac.in",1],["MMMUT Gorakhpur","Official university notices and fee details","https://www.mmmut.ac.in",1]],
+Skills:[["NIELIT Gorakhpur: in-campus courses","IT courses at NIELIT Gorakhpur","https://www.nielit.gov.in/gorakhpur/hi/node/17408",1],["SWAYAM","Free courses from Indian universities","https://swayam.gov.in"],["NPTEL","Free IIT and IISc video courses","https://nptel.ac.in"]],
+NotesAdda:[["NPTEL","Free lecture notes and videos","https://nptel.ac.in"],["National Digital Library of India","Free books, notes and papers","https://ndl.iitkgp.ac.in"],["OLX","Buy and sell notes locally","https://www.olx.in"]],
+BookBank:[["NCERT","Free official school textbooks","https://ncert.nic.in"],["OLX","Second-hand books and calculators","https://www.olx.in"],["Amazon","Used and new books","https://www.amazon.in"]],
+Career:[["HR Consultant internship in Gorakhpur","Posted on Internshala","https://internshala.com/internship/detail/hr-consultant-internship-in-gorakhpur-at-confront-fashion-portfolio-pvt-ltd1735020520",1],["Internships in Gorakhpur","Many stipend internships on MyInternships","https://myinternships.in/internship-in-gorakhpur",1],["Internshala","Internships and jobs for students","https://internshala.com"],["Unstop","Competitions and internships","https://unstop.com"]],
+"Campus Gigs":[["Part-time work in Gorakhpur","Search listings on MyInternships","https://myinternships.in/internship-in-gorakhpur",1],["Internshala","Part-time work and gigs","https://internshala.com"],["Fiverr","Freelance gigs","https://www.fiverr.com"]]};
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D={listings:[]};try{D=JSON.parse($("d").textContent)}catch(e){}
+let area="All",cur=null,saved=[],hist=[],user=null;
+try{saved=JSON.parse(localStorage.getItem("cs-s")||"[]");hist=JSON.parse(localStorage.getItem("cs-h")||"[]");user=JSON.parse(localStorage.getItem("cs-u")||"null")}catch(e){}
+const keep=()=>{try{localStorage.setItem("cs-s",JSON.stringify(saved));localStorage.setItem("cs-h",JSON.stringify(hist.slice(0,20)));localStorage.setItem("cs-u",JSON.stringify(user))}catch(e){}};
+const L=n=>D.listings.filter(l=>l.svc==n),XN=Object.values(X).reduce((a,b)=>a+b.length,0);
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),3500)}
+function count(){document.querySelectorAll("[data-c]").forEach(e=>{const to=e.id=="sListings"?D.listings.length+Object.values(X).flat().filter(x=>x[3]).length:e.id=="sSaved"?saved.length:e.id=="sExt"?XN:+e.dataset.c,from=+e.textContent||0,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);e.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)})(t0)})}
+function draw(){const q=$("search").value.toLowerCase();
+const list=S.filter(s=>(area=="All"||s[1]==area)&&(s[0]+s[3]+L(s[0]).map(l=>l.t).join(" ")).toLowerCase().includes(q));
+$("grid").innerHTML=list.map(s=>`<article class="card${cur==s[0]?" sel":""}"><span class="cnt">${L(s[0]).length+X[s[0]].length}</span><div class="ic">${s[2]}</div><span class="tag">${s[1]}</span><h3>${E(s[0])}</h3><p>${s[3]}</p><span class="fee">${s[4]}</span><button data-n="${E(s[0])}">View listings</button></article>`).join("")||'<p class="empty">No match. Try another word.</p>'}
+function show(n){cur=n;draw();const s=S.find(x=>x[0]==n),l=L(n);
+$("detail").innerHTML=`<h3>${s[2]} ${E(n)}</h3><div class="ext"><b>Found online</b> <span class="pill o">opens the source website</span><small style="display:block;color:var(--muted)">Prices and availability are set by the source. Please check there before paying anyone.</small>`+X[n].map(x=>`<div class="row"><div><b>${x[0]}</b>${x[3]?' <span class="pill l">📍 Gorakhpur</span>':''}<small>${E(x[1])}</small></div><a class="btn" href="${x[2]}" target="_blank" rel="noopener noreferrer">Visit ↗</a></div>`).join("")+`</div><div class="ext"><b>Listed on CampusSetu</b></div>`+(l.length?l.map(x=>{const k=n+"|"+x.t,sv=saved.includes(k);return`<div class="row"><div><b>${E(x.t)}</b> <span class="pill">CampusSetu</span><small>${E(x.p)}</small></div><div class="btns"><button data-sv="${E(k)}" aria-pressed="${sv}">${sv?"♥ Saved":"♡ Save"}</button><button class="primary" data-r="${E(n)}" data-i="${E(x.t)}">Request</button></div></div>`}).join(""):`<div class="empty"><p>No one has posted directly on CampusSetu yet. Be the first, or tell us what you need.</p><div class="btns" style="justify-content:center"><button class="primary" data-p="${E(n)}">Post a listing</button><button data-r="${E(n)}" data-i="">Send a request</button><button class="teal" data-pay="${E(n)}">Pay ₹${s[5]} fee</button></div></div>`)}
+$("tools").onclick=e=>{if(e.target.tagName!="BUTTON")return;setArea(e.target.textContent)};
+function setArea(a){area=a;[...$("tools").querySelectorAll("button")].forEach(b=>b.setAttribute("aria-pressed",b.textContent==a));draw()}
+$("search").oninput=draw;
+$("grid").onclick=e=>{if(e.target.dataset.n){show(e.target.dataset.n);$("detail").scrollIntoView({behavior:"smooth",block:"nearest"})}};
+$("detail").onclick=e=>{const d=e.target.dataset;
+if(d.r!=null&&d.r){$("service").value=d.r;$("need2").value=d.i?"I am interested in: "+d.i:"";$("request").scrollIntoView();$("name").focus()}
+if(d.p){$("pservice").value=d.p;$("post").scrollIntoView();$("ptitle").focus()}
+if(d.pay)openPay(d.pay);
+if(d.sv){saved=saved.includes(d.sv)?saved.filter(x=>x!=d.sv):saved.concat(d.sv);keep();show(cur);count()}};
+$("service").innerHTML=$("pservice").innerHTML=$("paySvc").innerHTML=S.map(s=>`<option>${E(s[0])}</option>`).join("");
+$("need").insertAdjacentHTML("beforeend",S.map(s=>`<button data-go="${E(s[0])}">${s[2]} ${s[6]}</button>`).join(""));
+$("need").onclick=e=>{const n=e.target.dataset.go;if(n){setArea("All");show(n);$("services").scrollIntoView()}};
+$("mq").innerHTML=(S.map(s=>`<span>${s[2]} ${s[0]}</span>`).join("")).repeat(4);
+
+/* hero */
+const A=["Live","Study","Earn"];let ai=0;
+function setArch(a){const w=$("word");w.textContent=a;w.style.animation="none";w.offsetWidth;w.style.animation="";[...$("bridge").children].forEach(b=>b.classList.toggle("on",b.dataset.a==a))}
+setInterval(()=>{ai=(ai+1)%3;setArch(A[ai])},2600);
+$("bridge").onclick=e=>{const b=e.target.closest(".arch");if(!b)return;ai=A.indexOf(b.dataset.a);setArch(b.dataset.a);setArea(b.dataset.a);$("services").scrollIntoView()};
+
+/* sending */
+function cp(t){try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}}
+function go(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove()}
+function send(k,subject,body){cp(subject+"\n"+body);
+go(k=="w"?`https://wa.me/${WA}?text=${encodeURIComponent(subject+"\n"+body)}`:`mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+toast(k=="w"?"Opening WhatsApp…":"Opening your mail app… details also copied.")}
+document.addEventListener("click",e=>{if(e.target.closest("[data-close]")){e.target.closest("dialog").close();return}
+const b=e.target.closest("[data-k]");if(!b)return;const f=$(b.dataset.f);if(!f.reportValidity())return;const w=user?`\nProfile: ${user.name}, ${user.phone}`:"";
+if(b.dataset.f=="pform")send(b.dataset.k,"CampusSetu: new listing",`Service: ${$("pservice").value}\nTitle: ${$("ptitle").value}\nDetails: ${$("pprice").value}\nFrom: ${$("pwho").value}`);
+else if(b.dataset.f=="cform")send(b.dataset.k,"CampusSetu message",`Name: ${$("cn").value}\n${$("cm").value}${w}`);
+else{const r={svc:$("service").value,need:$("need2").value,at:new Date().toLocaleDateString("en-IN")};hist=[r].concat(hist);keep();
+send(b.dataset.k,"CampusSetu request: "+r.svc,`Name: ${$("name").value}\nService: ${r.svc}\nNeed: ${r.need}${w}`)}});
+
+/* payment: UPI deep link; confirmation is manual on WhatsApp */
+function payUrl(){const s=S.find(x=>x[0]==$("paySvc").value);return`upi://pay?pa=${UPI}&pn=CampusSetu&am=${+$("payAmt").value||s[5]}&cu=INR&tn=${encodeURIComponent("CampusSetu "+s[0])}`}
+function setPay(){const s=S.find(x=>x[0]==$("paySvc").value);$("payAmt").value=s[5];$("upiLink").href=payUrl()}
+function openPay(n){if(n)$("paySvc").value=n;$("upiShow").textContent=UPI;$("payName").value=user?user.name:$("payName").value;setPay();$("payD").showModal()}
+$("paySvc").onchange=setPay;$("payAmt").oninput=()=>$("upiLink").href=payUrl();$("payBtn").onclick=()=>openPay();
+$("copyUpi").onclick=()=>{cp(UPI);toast("UPI ID copied: "+UPI)};
+$("paidWa").onclick=()=>{if(!$("payF").reportValidity())return;send("w","CampusSetu payment",`Name: ${$("payName").value}\nService: ${$("paySvc").value}\nAmount: ₹${$("payAmt").value}\nPaid to: ${UPI}\nI will attach the payment screenshot.`)};
+
+/* login and profile (stored on this device only) */
+function bar(){$("userBtn").textContent=user?"👤 "+user.name.split(" ")[0]:"Login";if(user&&!$("name").value)$("name").value=user.name}
+$("userBtn").onclick=()=>{if(user)location.hash="profile";else $("loginD").showModal()};
+$("lform").onsubmit=e=>{e.preventDefault();user={name:$("ln").value.trim(),phone:$("lp").value,college:$("lc").value.trim(),email:$("le").value.trim()};keep();$("loginD").close();bar();toast("Welcome, "+user.name.split(" ")[0]+"!");location.hash="profile";route()};
+function profile(){if(!user){$("pName").textContent="Profile";$("pBody").innerHTML='<div class="box empty"><div class="big">👋</div><p>Login to see your profile.</p><button class="primary" id="pl">Login</button></div>';$("pl").onclick=()=>$("loginD").showModal();return}
+$("pName").innerHTML=`Hi, <span class="grad">${E(user.name.split(" ")[0])}</span>`;
+$("pBody").innerHTML=`<div class="box" style="margin-bottom:14px"><h3>📋 Complete your sign-up</h3><p class="sub">Your profile is saved on this phone only. Fill the short form so CampusSetu can reach you with new listings.</p><a class="btn primary" href="${FORM}" target="_blank" rel="noopener noreferrer">Open sign-up form</a></div><div class="cards3"><div class="box"><h3>Your details</h3><p class="sub">📱 ${E(user.phone)}<br>🎓 ${E(user.college||"College not added")}<br>✉ ${E(user.email||"Email not added")}</p><div class="btns"><button id="pe">Edit</button><button id="po">Log out</button></div></div>
+<div class="box"><h3>♥ Saved listings (${saved.length})</h3>${saved.length?saved.map(k=>`<div class="row"><div><b>${E(k.split("|")[1])}</b><small>${E(k.split("|")[0])}</small></div></div>`).join(""):'<p class="sub">Nothing saved yet.</p>'}</div>
+<div class="box"><h3>📨 Recent requests (${hist.length})</h3>${hist.length?hist.slice(0,5).map(r=>`<div class="row"><div><b>${E(r.svc)}</b><small>${E(r.need)}</small></div><span class="pill">${E(r.at)}</span></div>`).join(""):'<p class="sub">No requests yet.</p>'}</div></div>
+<p class="sub" style="margin-top:14px">Your profile is saved only on this device and browser.</p>`;
+$("pe").onclick=()=>{$("ln").value=user.name;$("lp").value=user.phone;$("lc").value=user.college;$("le").value=user.email;$("loginD").showModal()};
+$("po").onclick=()=>{user=null;keep();bar();route();toast("Logged out")}}
+
+/* pages by hash; other hashes scroll inside Home */
+function route(){const h=location.hash.slice(1)||"home",v=["home","about","contact","profile"];
+document.querySelectorAll(".view").forEach(m=>m.hidden=m.id!=(v.includes(h)?h:"home"));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("cur",a.hash=="#"+h));
+if(h=="profile")profile();
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+if(v.includes(h))scrollTo(0,0);else{const t=$(h);if(t)t.scrollIntoView()}}
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.1});
+addEventListener("hashchange",route);
+draw();show("Stay");bar();count();route();
+</script></body></html>
